@@ -1,0 +1,252 @@
+/* S13: scoped homepage layout; no global overrides, no hidden content. */
+body.pi.pb-v9.v7-home #verdicts.ph13-verdicts{padding-block:clamp(38px,5vw,70px)!important;margin:0!important}
+#verdicts.ph13-verdicts .ph13-heading{max-width:780px;margin:0 auto clamp(20px,3vw,34px);text-align:center}
+#verdicts.ph13-verdicts .ph13-heading h2{margin:9px 0 12px;font:400 clamp(29px,3.8vw,48px)/1.13 Georgia,serif!important;letter-spacing:-.036em;color:#19392e}
+#verdicts .ph13-heading h2 em{color:#3f715b;font-weight:400}
+#verdicts .ph13-heading>p:last-child{margin:0 auto;max-width:540px;color:#42574b;line-height:1.55}
+#verdicts .ph13-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(12px,1.8vw,22px)}
+#verdicts .ph13-card{min-width:0;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:12px;padding:clamp(15px,2.1vw,27px);border:1px solid #d6dacd;border-radius:20px;background:#fffdf6;box-shadow:0 10px 24px #233f3408;transition:border-color .22s ease,box-shadow .22s ease}
+#verdicts .ph13-card:hover{border-color:#97ab9a;box-shadow:0 12px 30px #233f3417}
+#verdicts .ph13-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#verdicts .ph13-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e8ede1;color:#295a45}
+#verdicts .ph13-icon svg{width:24px;height:24px}
+#verdicts .ph13-number{font:500 12px/1.3 system-ui,sans-serif;letter-spacing:.1em;color:#52675a}
+#verdicts .ph13-card h3{margin:0!important;font:600 clamp(19px,1.6vw,23px)/1.2 system-ui,sans-serif;color:#19392e;letter-spacing:-.02em}
+#verdicts .ph13-card p{margin:0!important;color:#42574b;font:400 14px/1.5 system-ui,sans-serif}
+#verdicts .ph13-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#verdicts .ph13-prices>div{min-width:0;display:grid;gap:5px;text-align:center;padding:11px 5px;background:#f0f0e7;border:1px solid #e1e3d8;border-radius:10px}
+#verdicts .ph13-prices span{font:500 11px/1.3 system-ui,sans-serif;color:#4b6255}
+#verdicts .ph13-prices strong{font:700 clamp(19px,2vw,27px)/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#19392e;letter-spacing:-.04em}
+#verdicts .ph13-card-result{display:grid;align-content:start;gap:8px;padding-top:12px;border-top:1px solid #e0e1d6;min-height:77px}
+#verdicts .ph13-status{justify-self:start;border-radius:6px;padding:5px 8px;font:750 11px/1.2 system-ui,sans-serif;letter-spacing:.06em;background:#f6ead6;color:#825019}
+#verdicts .ph13-review .ph13-status{background:#e2eee2;color:#245a3c}
+#verdicts .ph13-section-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;flex-wrap:wrap}
+#verdicts .ph13-section-foot>span{font-size:12px;color:#52675a}
+body.pi.pb-v9.v7-home .ph13-action{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:10px 18px;text-decoration:none}
+body.pi.pb-v9.v7-home .pb-v8-film.ph13-film{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,4vw,48px)!important;align-items:center;margin-block:clamp(25px,4vw,56px)!important;padding:clamp(18px,3.7vw,46px)!important;background:linear-gradient(145deg,#fffdf6,#efeee5);border:1px solid #d9dbce;border-radius:22px}
+.ph13-film .pb-v8-copy h2{font:400 clamp(28px,3.2vw,44px)/1.12 Georgia,serif!important;letter-spacing:-.038em!important;color:#19392e}
+.ph13-film .pb-v8-player{padding:7px;background:#173c30;border-radius:16px;box-shadow:0 12px 28px #173c3026}
+.ph13-film video{border-radius:11px!important;display:block;width:100%;height:auto;aspect-ratio:16/9}
+.ph13-video-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+.ph13-play[hidden]{display:none!important}.ph13-play{display:inline-flex;min-height:48px;align-items:center;gap:10px;padding:10px 15px;border:1px solid #245644;border-radius:9px;background:#245644;color:white;font:650 13px/1.3 system-ui,sans-serif;cursor:pointer;transition:background .2s ease,box-shadow .2s ease}.ph13-play:hover{background:#153d2d;box-shadow:0 5px 16px #173c302a}.ph13-play svg{width:18px;height:18px}.ph13-play .ph13-pause-icon{display:none}.ph13-play[data-playing="true"] .ph13-play-icon{display:none}.ph13-play[data-playing="true"] .ph13-pause-icon{display:block}.ph13-video-status{font-size:12px;color:#42574b;margin:8px 0 0}
+body.pi.pb-v9.v7-home #questions.ph13-faq{padding-block:clamp(38px,5vw,70px)!important}
+#questions.ph13-faq .pi-faq-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:24px!important;max-width:900px;margin-inline:auto;align-items:start}
+#questions.ph13-faq .pi-faq-grid>div:first-child{text-align:center;max-width:650px;margin:auto}
+#questions.ph13-faq h2{margin:8px 0 10px;font:400 clamp(29px,3.6vw,46px)/1.15 Georgia,serif!important;letter-spacing:-.035em}
+#questions.ph13-faq .pi-questions{display:grid;gap:8px;width:100%}
+#questions.ph13-faq details{border:1px solid #d5dacd!important;border-radius:12px;padding:0!important;background:#fffdf6;transition:background .2s ease,border-color .2s ease}
+#questions.ph13-faq details[open]{background:#f9f8ef;border-color:#94ad9a!important}
+#questions.ph13-faq summary{display:flex!important;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding:14px 18px!important;list-style:none!important;cursor:pointer;font:650 15px/1.45 system-ui,sans-serif;color:#19392e}
+#questions.ph13-faq summary::-webkit-details-marker{display:none}#questions.ph13-faq summary::marker{content:""}
+#questions.ph13-faq summary::after{content:"+"!important;display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border:1px solid #c9d4c6;border-radius:50%;font:400 20px/1 system-ui,sans-serif;color:#285d48;transition:background .2s ease}
+#questions.ph13-faq details[open] summary::after{content:"−"!important;background:#e1ece0}
+#questions.ph13-faq details p{margin:0!important;padding:0 18px 17px;color:#42574b;font-size:15px;line-height:1.65;max-width:72ch}
+body.pi.pb-v9.v7-home :is(.ph13-action,.ph13-play,#questions summary,.ph13-film a):focus-visible{outline:3px solid #95601f;outline-offset:3px}
+body.pi.pb-v9.v7-home .pi-hero .v7-primary{transition:background .2s ease,box-shadow .2s ease}body.pi.pb-v9.v7-home .pi-hero .v7-primary:hover{box-shadow:0 8px 20px #204a3333}
+[data-ph13-motion].ph13-seen .ph13-card{animation:ph13-glow .8s ease-out 1 both}[data-ph13-motion].ph13-seen .ph13-card:nth-child(2){animation-delay:.12s}[data-ph13-motion].ph13-seen .ph13-card:nth-child(3){animation-delay:.24s}.ph13-film.ph13-seen .pb-v8-player{animation:ph13-glow .95s ease-out 1 both}@keyframes ph13-glow{0%{box-shadow:0 0 0 0 #7ca28c00}45%{box-shadow:0 0 0 4px #7ca28c30}100%{box-shadow:0 10px 24px #233f3408}}
+@media(max-width:850px){#verdicts .ph13-cards{grid-template-columns:1fr}#verdicts .ph13-card{grid-template-rows:auto auto auto auto auto;gap:10px}#verdicts .ph13-card-result{min-height:0}body.pi.pb-v9.v7-home .pb-v8-film.ph13-film{grid-template-columns:1fr!important}#verdicts .ph13-section-foot{justify-content:center;text-align:center}#verdicts .ph13-section-foot .ph13-action{width:100%}}
+@media(prefers-reduced-motion:reduce){body.pi.pb-v9.v7-home :is(.ph13-card,.ph13-film .pb-v8-player,.ph13-play,#questions details,#questions summary,.pi-hero .v7-primary){animation:none!important;transition:none!important}#questions.ph13-faq summary::after{transition:none!important}}
+
+
+
+/* S13-R1: compact, readable and balanced.
+   Scope: verdict section only. */
+
+body.pi.pb-v9.v7-home #verdicts.ph13-verdicts {
+ padding-block:clamp(28px,3vw,44px)!important;
+}
+
+#verdicts.ph13-verdicts .ph13-heading {
+ max-width:1100px;
+ margin:0 auto 20px!important;
+}
+
+#verdicts .ph13-heading .pi-eyebrow {
+ margin:0 0 8px!important;
+}
+
+#verdicts.ph13-verdicts .ph13-heading h2 {
+ margin:5px 0 9px!important;
+ font-size:clamp(28px,3.3vw,44px)!important;
+ line-height:1.13!important;
+}
+
+#verdicts .ph13-heading h2 em {
+ display:inline!important;
+}
+
+#verdicts .ph13-heading>p:last-child {
+ font-size:15px;
+ line-height:1.5;
+}
+
+#verdicts .ph13-cards {
+ gap:clamp(10px,1.4vw,18px);
+}
+
+#verdicts .ph13-card {
+ gap:8px;
+ padding:clamp(13px,1.4vw,19px);
+ border-radius:17px;
+}
+
+#verdicts .ph13-icon {
+ width:32px;
+ height:32px;
+ border-radius:9px;
+}
+
+#verdicts .ph13-icon svg {
+ width:19px;
+ height:19px;
+}
+
+#verdicts .ph13-card h3 {
+ font-size:clamp(18px,1.5vw,22px)!important;
+}
+
+#verdicts .ph13-card p {
+ font-size:14px;
+ line-height:1.4;
+}
+
+#verdicts .ph13-prices {
+ gap:6px;
+}
+
+#verdicts .ph13-prices>div {
+ padding:7px 5px;
+ gap:3px;
+}
+
+#verdicts .ph13-prices strong {
+ font-size:clamp(20px,1.8vw,25px);
+}
+
+#verdicts .ph13-card-result {
+ gap:6px;
+ min-height:0;
+ padding-top:8px;
+}
+
+#verdicts .ph13-section-foot {
+ margin-top:16px;
+ gap:10px;
+}
+
+@media(max-width:850px){
+
+ body.pi.pb-v9.v7-home #verdicts.ph13-verdicts {
+   padding-block:28px!important;
+ }
+
+ #verdicts.ph13-verdicts .pi-shell {
+   width:100%;
+   padding-inline:0!important;
+ }
+
+ #verdicts.ph13-verdicts .ph13-heading {
+   margin-bottom:16px!important;
+ }
+
+ #verdicts.ph13-verdicts .ph13-heading h2 {
+   font-size:clamp(26px,7vw,32px)!important;
+   line-height:1.13!important;
+ }
+
+ #verdicts .ph13-heading .pi-eyebrow {
+   font-size:10px;
+ }
+
+ #verdicts .ph13-heading>p:last-child {
+   font-size:14px;
+ }
+
+ #verdicts .ph13-cards {
+   grid-template-columns:1fr;
+   gap:10px;
+ }
+
+ #verdicts .ph13-card {
+   position:relative;
+   grid-template-columns:30px minmax(0,1fr);
+   grid-template-areas:
+     "icon title"
+     "description description"
+     "prices prices"
+     "result result";
+   grid-template-rows:auto auto auto auto;
+   align-items:center;
+   gap:8px;
+   padding:13px;
+ }
+
+ #verdicts .ph13-card-head {
+   grid-area:icon;
+   min-width:0;
+ }
+
+ #verdicts .ph13-icon {
+   width:28px;
+   height:28px;
+ }
+
+ #verdicts .ph13-number {
+   position:absolute;
+   right:13px;
+   top:20px;
+   font-size:10px;
+ }
+
+ #verdicts .ph13-card h3 {
+   grid-area:title;
+   padding-right:25px;
+   font-size:18px!important;
+ }
+
+ #verdicts .ph13-card>p {
+   grid-area:description;
+   font-size:13px;
+   line-height:1.4;
+ }
+
+ #verdicts .ph13-prices {
+   grid-area:prices;
+ }
+
+ #verdicts .ph13-prices>div {
+   padding:6px 5px;
+ }
+
+ #verdicts .ph13-prices strong {
+   font-size:21px;
+ }
+
+ #verdicts .ph13-card-result {
+   grid-area:result;
+   grid-template-columns:auto minmax(0,1fr);
+   align-items:start;
+   gap:8px;
+   padding-top:8px;
+ }
+
+ #verdicts .ph13-card-result p {
+   font-size:13px;
+   line-height:1.4;
+ }
+
+ #verdicts .ph13-status {
+   font-size:10px;
+   padding:5px 6px;
+ }
+
+ #verdicts .ph13-section-foot {
+   margin-top:14px;
+   gap:9px;
+ }
+
+ #verdicts .ph13-section-foot>span {
+   font-size:11px;
+ }
+}
+
