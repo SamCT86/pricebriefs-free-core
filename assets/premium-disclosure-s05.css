@@ -1,0 +1,243 @@
+
+.pm-shell {
+  box-sizing:border-box;
+  width:calc(100% - 24px);
+  max-width:1100px;
+  min-width:0;
+  margin:clamp(16px,3vw,34px) auto;
+  border:1px solid #536a59;
+  border-radius:20px;
+  background:linear-gradient(115deg,#182823,#263d31);
+  color:#f0f7ed;
+  overflow:hidden;
+}
+.pm-shell > summary {
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:14px;
+  align-items:center;
+  padding:clamp(16px,3vw,28px);
+  cursor:pointer;
+  list-style:none;
+  color:inherit;
+  transition:background .2s ease;
+}
+.pm-shell > summary::-webkit-details-marker {display:none}
+.pm-shell > summary:hover {background:#ffffff08}
+.pm-shell > summary:focus-visible {
+  outline:3px solid #d2efa9;
+  outline-offset:-4px;
+}
+.pm-shell .pm-kicker {
+  display:block;
+  color:#bdd7b6;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.10em;
+  margin-bottom:7px;
+}
+.pm-shell .pm-title {
+  display:block;
+  font-size:clamp(1.2rem,2.4vw,1.75rem);
+  font-weight:760;
+  line-height:1.2;
+  letter-spacing:-.025em;
+  color:#fff;
+}
+.pm-shell .pm-lede {
+  display:block;
+  margin-top:7px;
+  color:#c8dacf;
+  font-size:.86rem;
+  line-height:1.4;
+}
+.pm-shell .pm-preview {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#d5f3b4;
+  font-weight:750;
+  font-size:clamp(.85rem,1.7vw,1.1rem);
+}
+.pm-shell .pm-token {
+  border:1px solid #718a72;
+  background:#101f19;
+  border-radius:9px;
+  padding:9px 12px;
+}
+.pm-shell .pm-action {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  grid-column:1/-1;
+  border-top:1px solid #536a59;
+  padding-top:12px;
+  color:#d2efa9;
+  font-size:.86rem;
+  font-weight:750;
+}
+.pm-shell .pm-arrow {
+  width:20px;
+  height:20px;
+  transition:transform .2s ease;
+}
+.pm-shell[open] .pm-arrow {transform:rotate(180deg)}
+.pm-shell .pm-close-label {display:none}
+.pm-shell[open] .pm-open-label {display:none}
+.pm-shell[open] .pm-close-label {display:inline}
+.pm-shell .pm-mount {min-width:0}
+.pm-shell .pm-fallback {
+  padding:16px 22px;
+  color:#e4efe1;
+  line-height:1.5;
+}
+.pm-shell .pm-fallback[hidden] {display:none!important}
+.pm-shell .pm-fallback a {
+  color:#d2efa9;
+  text-decoration:underline;
+}
+.pm-shell #pbx-experience,
+.pm-shell #mox-experience {
+  margin:0;
+  max-width:none;
+  width:100%;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:transparent;
+}
+@media(max-width:600px){
+  .pm-shell > summary {
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+  }
+  .pm-shell .pm-token {padding:7px 10px}
+  .pm-shell .pm-action {padding-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pm-shell * {transition:none!important}
+}
+
+
+/* S06: warm commerce intelligence */
+#pb-pm-shell {
+  background-color:#f5f2e8;
+  background-image:linear-gradient(125deg,#faf8ef,#eef2e7);
+  border-color:#c8d1c1;
+  color:#20382c;
+  box-shadow:0 12px 36px #1937290d;
+}
+#pb-pm-shell .pm-kicker {
+  color:#42634e;
+}
+#pb-pm-shell .pm-title {
+  color:#19382a;
+  letter-spacing:-.035em;
+}
+#pb-pm-shell .pm-lede {
+  color:#445c4f;
+}
+#pb-pm-shell .pm-preview {
+  color:#385744;
+}
+#pb-pm-shell .pm-token {
+  background:#fff;
+  border-color:#c3d0c0;
+  color:#19382a;
+}
+#pb-pm-shell .pm-action {
+  background:#244b38;
+  border:0;
+  border-radius:11px;
+  padding:12px 15px;
+  color:#fff;
+  min-height:46px;
+}
+#pb-pm-shell > summary:hover {
+  background:#ffffff66;
+}
+#pb-pm-shell > summary:focus-visible {
+  outline-color:#244b38;
+}
+#pb-pm-shell #pbx-experience {
+  --pbx-line:#cbd6c7;
+  --pbx-surface:#fff;
+  --pbx-accent:#244b38;
+  color:#19382a;
+  border-top:1px solid #d5ddcf;
+  background:transparent;
+}
+#pb-pm-shell #pbx-experience .pbx-kicker {
+  color:#42634e;
+}
+#pb-pm-shell #pbx-experience h2 {
+  font-size:clamp(1.35rem,2.4vw,2rem);
+}
+#pb-pm-shell #pbx-experience .pbx-lede,
+#pb-pm-shell #pbx-experience .pbx-label,
+#pb-pm-shell #pbx-experience .pbx-pack,
+#pb-pm-shell #pbx-experience .pbx-result p,
+#pb-pm-shell #pbx-experience .pbx-note {
+  color:#445c4f;
+}
+#pb-pm-shell #pbx-experience .pbx-track li {
+  color:#445c4f;
+}
+#pb-pm-shell #pbx-experience
+.pbx-track li[aria-current="step"] {
+  color:white;
+}
+#pb-pm-shell #pbx-experience .pbx-status {
+  color:#795219;
+}
+#pb-pm-shell #pbx-experience .pbx-button {
+  background:#244b38;
+  border-color:#244b38;
+  color:#fff;
+}
+#pb-pm-shell #pbx-experience .pbx-link,
+#pb-pm-shell #pbx-experience .pbx-link:visited {
+  color:#244b38;
+  background:#fff;
+  border-color:#b9c9b8;
+}
+#pb-pm-shell #pbx-experience :focus-visible {
+  outline-color:#244b38;
+}
+#pb-pm-shell .pm-fallback {
+  color:#344e3e;
+}
+#pb-pm-shell .pm-fallback a {
+  color:#244b38;
+}
+
+
+.pm-shell .pm-arrow {
+  flex:0 0 20px;
+  width:20px;
+  height:20px;
+  min-width:20px;
+  margin-left:12px;
+}
+.pm-shell .pm-action {
+  min-width:0;
+  gap:10px;
+}
+.pm-shell .pm-action > span {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.pm-shell .pm-token {
+  min-width:0;
+}
+.pm-shell .pm-mount {
+  overflow:hidden;
+}
+@media (prefers-reduced-motion:reduce) {
+  .pm-shell * {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+
