@@ -1,0 +1,33 @@
+/* S11: zero-click, finite decorative motion; no script, no layout animation. */
+#pb-zero-click{--zc-ink:#193d2d;--zc-muted:#4b6153;--zc-accent:#306547;--zc-warn:#93521c;--zc-border:#deded0;--zc-tile:#f4f3e9;--zc-fill:#fffdf7;color:var(--zc-ink);background:var(--zc-fill);box-sizing:border-box;isolation:isolate;min-width:0;transform:none;}
+#pb-zero-click *{box-sizing:border-box;min-width:0;}
+#pb-zero-click .zc-head,#pb-zero-click .zc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+#pb-zero-click .zc-head{margin-bottom:12px;font-size:11px;letter-spacing:.1em;font-weight:700;color:var(--zc-accent);}
+#pb-zero-click .zc-example{font-size:11px;font-weight:600;letter-spacing:0;color:var(--zc-muted);}
+#pb-zero-click .zc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch;position:relative;}
+#pb-zero-click .zc-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid var(--zc-border);background:var(--zc-tile);border-radius:11px;padding:9px 5px;text-align:center;min-width:0;}
+#pb-zero-click .zc-cell{--zc-glow:#527b4a30;animation:zc-s11-tile 1.55s ease .18s 1 both;}
+#pb-zero-click .zc-cell:nth-child(2){animation-delay:.45s;}
+#pb-zero-click .zc-cell:nth-child(3){animation-delay:.72s;--zc-glow:#ffc17b36;}
+@keyframes zc-s11-tile{0%,100%{box-shadow:inset 0 0 0 0 transparent}50%{box-shadow:inset 0 0 25px 0 var(--zc-glow)}}
+#pb-zero-click .zc-cell>span:not(.zc-node){color:var(--zc-muted);font-size:11px;line-height:1.35;}
+#pb-zero-click .zc-cell>strong{color:var(--zc-ink);font:700 clamp(20px,2.1vw,28px)/1.15 system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+#pb-zero-click .zc-cell>svg{width:55px;height:28px;color:var(--zc-accent);display:block;}
+#pb-zero-click .zc-node{display:grid;place-items:center;width:40px;height:40px;border:1px solid currentColor;border-radius:50%;color:var(--zc-muted);}
+#pb-zero-click .zc-node svg{width:29px;height:29px;display:block;}
+#pb-zero-click .zc-good .zc-node,#pb-zero-click .zc-good strong{color:var(--zc-accent);}
+#pb-zero-click .zc-warn .zc-node,#pb-zero-click .zc-warn strong{color:var(--zc-warn);}
+#pb-zero-click .zc-warn{border-color:var(--zc-warn);}
+#pb-zero-click .zc-signal{height:2px;position:relative;overflow:hidden;background:var(--zc-border);border-radius:5px;margin:12px 0;}
+#pb-zero-click .zc-signal::after{content:"";position:absolute;inset:0 auto 0 0;width:38%;background:linear-gradient(90deg,transparent,var(--zc-accent),transparent);transform:translateX(265%);animation:zc-s11-flow 1.8s cubic-bezier(.25,.65,.3,1) .18s 1 both;}
+@keyframes zc-s11-flow{0%{transform:translateX(-110%);opacity:0}20%{opacity:1}90%{opacity:1}100%{transform:translateX(265%);opacity:0}}
+#pb-zero-click .zc-result{display:flex;align-items:center;gap:9px;}
+#pb-zero-click .zc-mark{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--zc-warn);border-radius:50%;color:var(--zc-warn);font-size:13px;font-weight:750;}
+#pb-zero-click .zc-result strong{color:var(--zc-ink);font-size:14px;line-height:1.35;display:block;}
+#pb-zero-click .zc-result p{color:var(--zc-muted);font-size:12px;line-height:1.4;margin:3px 0 0;}
+#pb-zero-click .zc-foot{margin-top:7px;line-height:1.4;font-size:11px;color:var(--zc-muted);}
+#pb-zero-click .zc-foot a{display:inline-flex;gap:4px;align-items:center;min-height:44px;color:var(--zc-accent);font-size:12px;font-weight:700;text-decoration:none;}
+#pb-zero-click .zc-foot a:hover{text-decoration:underline;}
+#pb-zero-click .zc-foot a:focus-visible{outline:2px solid var(--zc-accent);outline-offset:3px;border-radius:3px;}
+@media(max-width:420px){#pb-zero-click .zc-grid{gap:5px;} #pb-zero-click .zc-cell{padding:9px 3px;} #pb-zero-click .zc-head{margin-bottom:8px;} #pb-zero-click .zc-node{width:34px;height:34px;} #pb-zero-click .zc-node svg{width:25px;height:25px;} #pb-zero-click .zc-foot{gap:0 8px;}}
+@media(prefers-reduced-motion:reduce){#pb-zero-click .zc-signal::after{animation:none;opacity:0;} #pb-zero-click .zc-cell{animation:none;} #pb-zero-click,#pb-zero-click *{transition:none!important;}}
