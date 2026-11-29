@@ -342,7 +342,7 @@ footer.pi-footer {
   border-top: 1px solid var(--line);
   color: var(--body);
   padding-block: 48px 32px;
-  margin-top: 48px;
+  margin-top: 0;
 }
 footer.pi-footer a {
   color: var(--ink);
@@ -407,4 +407,147 @@ footer.pi-footer a:hover {
     break-inside: avoid;
     box-shadow: none;
   }
+}
+/* === PB 2.0 VISUAL POLISH (6 VERIFIER-L7 FIXES) === */
+
+/* 1. Hero symmetry & Commerce Signal full-width alignment (eliminates hanging tail & left-column void) */
+body.v7-home .v7-hero-grid {
+  align-items: center;
+}
+body.v7-home .v7-hero-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+body.v7-home .zc-panel.pb20-signal-panel {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  position: relative;
+  transform: none;
+}
+body.v7-home .pb20-contours {
+  opacity: 0.36;
+}
+body.v7-home .v7-trust-strip {
+  margin-top: clamp(28px, 3.5vw, 44px);
+}
+
+/* 2. Zero unwanted gap above footer */
+footer.pi-footer {
+  margin-top: 0;
+}
+
+/* 3. Pricing CTA hierarchy: solid forest ONLY on Pro, clean secondary outline on Free / Starter / Agency */
+.wow-grid .wow-card:not(.wow-pro) .plan-action .btn {
+  background: var(--surface);
+  color: var(--forest);
+  border: 1px solid var(--control-line);
+  box-shadow: none;
+}
+.wow-grid .wow-card:not(.wow-pro) .plan-action .btn:hover {
+  background: var(--sage);
+  border-color: var(--forest);
+}
+.wow-grid .wow-card.wow-pro .plan-action .btn {
+  background: var(--forest);
+  color: var(--on-dark);
+  border-color: var(--forest);
+}
+
+/* 4. Unified modern FAQ cards on /pricing/ and inner pages (replaces raw black triangles) */
+.pricing-faq .faqs details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 20px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(24, 59, 48, 0.04);
+}
+.pricing-faq .faqs details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  padding: 12px 0;
+  font-weight: 650;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pricing-faq .faqs details summary::-webkit-details-marker {
+  display: none;
+}
+.pricing-faq .faqs details summary::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: 1px solid var(--control-line);
+  border-radius: 50%;
+  font-weight: 400;
+  color: var(--ink);
+  transition: background 0.16s ease;
+}
+.pricing-faq .faqs details[open] summary::after {
+  content: "\2212";
+  background: var(--sage);
+  border-color: var(--forest);
+}
+.pricing-faq .faqs details p {
+  padding: 0 0 16px;
+  margin: 0;
+  color: var(--body);
+}
+
+/* 5. WCAG symbols on HOLD / REVIEW badges + inverted final CTA hierarchy on homepage */
+.ph13-hold .ph13-status::before {
+  content: "! ";
+  font-weight: 800;
+}
+.ph13-review .ph13-status::before {
+  content: "\2713  ";
+  font-weight: 800;
+}
+body.v7-home main > section:last-of-type a[href="/app/"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: var(--pb20-radius-ctrl);
+  background: var(--forest);
+  color: var(--on-dark);
+  border: 1px solid var(--forest);
+  text-decoration: none;
+  font-weight: 650;
+}
+body.v7-home main > section:last-of-type a[href="/app/"]:hover {
+  background: var(--forest-hover);
+  box-shadow: 0 6px 18px rgba(24, 59, 48, 0.16);
+}
+body.v7-home main > section:last-of-type a[href="/request/"] {
+  background: var(--surface);
+  color: var(--forest);
+  border: 1px solid var(--control-line);
+}
+body.v7-home main > section:last-of-type a[href="/request/"]:hover {
+  background: var(--sage);
+  border-color: var(--forest);
+}
+
+/* 6. Rounded editorial container for dark Agency band on homepage + cleaner /how-it-works/ callout */
+body.v7-home #agencies {
+  width: min(1240px, 100% - 2 * clamp(20px, 4vw, 48px));
+  margin: 24px auto;
+  border-radius: var(--pb20-radius-media);
+  overflow: hidden;
+  box-shadow: var(--pb20-shadow-lg);
+}
+body.v7-home #agencies .pi-shell {
+  width: 100%;
+  padding-inline: clamp(24px, 4vw, 56px);
 }

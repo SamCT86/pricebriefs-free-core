@@ -18,7 +18,7 @@ test('PB 2.0: all 15 HTML routes load pb-commerce-20.css, unified #F7F5EE theme-
   assert.match(hdr, /script-src 'self'/);
   for (const p of ALL_15) {
     const h = read(p);
-    assert.equal((h.match(/pb-commerce-20\.css\?v=20261129-pb20/g) || []).length, 1, p);
+    assert.equal((h.match(/pb-commerce-20\.css\?v=20261129-pb20p2/g) || []).length, 1, p);
     assert.match(h, /<meta name="theme-color" content="#F7F5EE">/, p);
     assert.doesNotMatch(h, /\$349|\$649/, 'Stale historical pricing in ' + p);
   }
