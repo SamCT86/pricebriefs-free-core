@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/assets/unified-v9.css?v=20261128-s56">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/design-s58.css?v=20261128-s58"><link rel="stylesheet" href="/assets/pb-commerce-20.css?v=20261129-pb20p2">
-<link rel="stylesheet" href="/assets/pb-final-polish.css?v=1"></head>
+<link rel="stylesheet" href="/assets/pb-final-polish.css?v=1"><link rel="stylesheet" href="/assets/free-tools-ux.css?v=2"></head>
 <body class="pi v5-compat v7-page pb-v9 pb-app-page pb-final"><noscript><div class="noscript-note"><p>PriceBriefs uses JavaScript for its free, browser-local comparison checker. You can still learn <a href="/how-it-works/">how it works</a> and <a href="/product/">what it does</a> without JavaScript.</p></div></noscript><a class="skip" href="#main">Skip to content</a>
 
 <header class="pi-header"><div class="pi-shell pi-topline">
@@ -18,18 +18,15 @@
 <a class="pi-quiet-link pi-desktop" href="/request/">Request an audit</a>
 <details class="pi-mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="/how-it-works/">How it works</a><a href="/agency/">For agencies</a><a href="/pricing/">Pricing</a><a href="/trust/">Trust &amp; data</a><a href="/request/">Request an audit</a><a href="/app/" aria-current="page">Free checker</a></nav></details>
 </div></header>
-<main id="main"><section class="page-head"><div class="wrap"><p class="eyebrow">FREE PRODUCT COMPARISON</p><h1>Catch the costly mismatch.<br><em>Make your next move count.</em></h1><p class="lead">Compare product ID, variant and pack before a price change. Try an example or review up to 1,000 supplied comparison rows locally. Free, no account.</p><div class="pb-quick-actions pb-final-task-nav"><a class="btn" href="#review-form">Compare one product</a>
-<button id="fill-fictional-example" type="button" class="btn ghost">Try an example <span aria-hidden="true">↗</span></button>
-<a class="btn ghost" href="#csv-workflow">Check a catalog CSV</a><button id="clear-fictional-example" type="button" class="btn ghost" hidden>Start with a blank form</button>
-</div></div></section>
+<main id="main"><section class="page-head"><div class="wrap"><p class="eyebrow">FREE PRODUCT COMPARISON</p><h1>Check before you<br><em>change a price.</em></h1><p class="lead">Compare your product with another listing. Start with a ready-made example or use your own details. Free, no account. Nothing is uploaded.</p><div class="ft-choices" aria-label="Choose a way to start"><button id="fill-fictional-example" type="button" class="btn ft-choice"><strong>Try an example</strong><span>See a sample result without typing.</span></button><a class="btn ghost ft-choice" href="#review-form" data-ft-mode="manual"><strong>Compare one product</strong><span>Enter two listings you have checked.</span></a><a class="btn ghost ft-choice" data-ft-mode="csv" href="#csv-workflow">Check a catalog CSV<span>Paste up to 1,000 comparison rows.</span></a></div><button id="clear-fictional-example" type="button" class="btn ghost" hidden>Start with a blank form</button></div></section>
 <section class="section alt" style="padding-top:35px">
 <div class="wrap">
 <p class="eyebrow">THE CHECKER</p>
 <h2>Compare with confidence.</h2>
-<p class="lead">Compare one listing against another before you act on a price. Eighteen fields, one verdict, all in your browser.</p>
+<p class="lead">Choose a sample, a single comparison or a CSV. REVIEW means the entered details align; HOLD means something needs checking.</p>
 <div class="app-layout" style="margin-top:26px">
 <div>
-<div class="app-warm-strip" style="margin-top:0">
+<div class="app-warm-strip" id="ft-manual-help" style="margin-top:0">
 <h3 style="margin:0 0 7px;font-size:19px;line-height:1.3">Start with one product you know.</h3>
 <p>Enter your listing and one other listing below: manufacturer ID (MPN or GTIN), brand, variant, pack, condition, prices, source URL and observation time. Fill in what you know — HOLD tells you what needs checking.</p>
 
@@ -37,7 +34,7 @@
 </div>
 <div class="form" id="csv-workflow" style="margin-top:22px">
 <h3 style="margin:0 0 7px;font-size:19px;line-height:1.3">Bulk CSV check.</h3>
-<p class="form-help">Comparing several products? Paste 1–1,000 comparison rows (up to 2 MB) or start from a template. This runs locally in your browser; nothing is uploaded.</p>
+<p class="form-help">1. Download the template or sample CSV. 2. Open it in your spreadsheet, then copy the header and rows. 3. Paste below and review. Review up to 1,000 supplied comparison rows locally (2 MB maximum). This runs locally in your browser; nothing is uploaded.</p>
 <label class="field" for="csv-text">CSV rows (including header)</label>
 <textarea id="csv-text" class="csv-input" rows="7" spellcheck="false" placeholder="Paste your CSV header and rows here"></textarea>
 <div class="form-actions">
@@ -53,10 +50,10 @@
 <button id="add-observation" class="btn ghost" type="button">+ Add a comparison</button>
 <button id="clear-own-entries" class="btn ghost" type="button">Clear my entries</button>
 <button class="btn" type="submit">Check this comparison ↗</button>
-<button id="export-results" class="btn ghost" type="button" hidden>Download results (JSON)</button>
+
 </div>
 </form>
-<div id="review-result" class="result" hidden role="status" aria-live="polite"></div>
+<div id="ft-results"><div id="review-result" class="result" hidden role="status" aria-live="polite"></div><div class="ft-result-actions"><button id="export-results" class="btn ghost" type="button" hidden>Download results (JSON)</button><button type="button" class="btn ghost" id="ft-edit-example" hidden>Edit sample details</button></div></div>
 </div>
 <aside class="app-side">
 <div class="no-network">
@@ -101,4 +98,4 @@
     <a href="/privacy/">Privacy</a>
     <a href="/terms/">Terms</a>
   </div>
-</footer><script type="module" src="/assets/app.mjs?v=20261128-s56"></script><script type="module" src="/assets/mobile-nav-v56.mjs"></script></body></html>
+</footer><script type="module" src="/assets/app.mjs?v=20261128-s56"></script><script type="module" src="/assets/mobile-nav-v56.mjs"></script><script type="module" src="/assets/free-tools-ux.mjs?v=20261129-ft2"></script></body></html>
