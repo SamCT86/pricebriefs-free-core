@@ -10,19 +10,19 @@ test('existing eight routes retain public and local checker boundaries',()=>{
     assert.match(s,/href="\/assets\/site\.css"/,p);
     if(p==='app/index.html')assert.match(s,/noindex,nofollow/);
     else assert.match(s,/index,follow/);
-    if(p==='index.html')assert.match(s,/Open the free comparison checker/);
+    if(p==='index.html')assert.match(s,/Start for free/);
     else if(['pricing/index.html','request/index.html'].includes(p))assert.match(s,/href="\/app\/"/);
     else assert.match(s,/href="\/request\/"/);
   }
 });
 test('Precision Instrument replaces generic audit hero with honest problem-led entry',()=>{
   const s=read('index.html');
-  assert.match(s,/Find the errors\.<br><em>Fix what matters\.<span class="pb-hero-last"> Pay less\.<\/span><\/em>/);
+  assert.match(s,/Protect your margins\.<br><em>Catch the costly mistakes\.<\/em>/);
   assert.match(s,/id="pi-product-url"/);
   assert.match(s,/Check URL format/);
   assert.match(s,/does not visit your store or inspect live prices/);
   assert.match(s,/FICTIONAL EXAMPLE/);
-  assert.match(s,/Open the free comparison checker/);
+  assert.match(s,/Start for free/);
   assert.match(s,/US\$49/);
   assert.match(s,/written quote in an agreed currency/);
   assert.doesNotMatch(s,/guaranteed savings|AI-powered real.time|three verified findings|100% accurate/i);
@@ -45,7 +45,7 @@ test('free local checker and inquiry still have functional navigation',()=>{
 });
 test('agency and price mismatch entries are standalone truthful pages',()=>{
   const a=read('agency/index.html'),g=read('guides/price-mismatch/index.html');
-  assert.match(a,/More catalog coverage\. Less audit overhead/i);
+  assert.match(a,/More\ value\ for\ your\ clients\.\ Less\ complexity\ for\ your\ team\./i);
   assert.match(a,/we first agree the scope, rights, pricing and capacity/i);
   assert.match(g,/public price difference alone does not establish a Google Merchant Center rejection/i);
   assert.match(g,/Merchant Center rejection/);
@@ -97,4 +97,4 @@ test('price scope remains a human-reviewed written quote, not self-serve purchas
   assert.doesNotMatch(h+req,/<form\b|checkout\.stripe/i);
 });
 
-test('NEXUS customer-facing copy retains local-source and receipt truth boundaries',()=>{const h=read('index.html'),a=read('agency/index.html'),t=read('thanks/index.html');assert.match(h,/Find the errors\.<br><em>Fix what matters\.<span class="pb-hero-last"> Pay less\.<\/span><\/em>/);assert.match(h,/No page was fetched/);assert.match(h,/human-reviewed (?:audit|investigation)/);assert.match(a,/we first agree the scope, rights, pricing and capacity/i);assert.match(t,/Ready to send your audit request\?/);assert.match(t,/not proof of delivery/);assert.match(t,/After we receive your request/);assert.doesNotMatch(t,/Thank you for your inquiry/);});
+test('NEXUS customer-facing copy retains local-source and receipt truth boundaries',()=>{const h=read('index.html'),a=read('agency/index.html'),t=read('thanks/index.html');assert.match(h,/Protect your margins\.<br><em>Catch the costly mistakes\.<\/em>/);assert.match(h,/No page was fetched/);assert.match(h,/human-reviewed (?:audit|investigation)/);assert.match(a,/we first agree the scope, rights, pricing and capacity/i);assert.match(t,/Ready to send your audit request\?/);assert.match(t,/not proof of delivery/);assert.match(t,/After we receive your request/);assert.doesNotMatch(t,/Thank you for your inquiry/);});

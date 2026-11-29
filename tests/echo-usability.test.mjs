@@ -53,12 +53,12 @@ test('F6 unknown shared identity is HOLD',()=>{
 test('F5 first paid CTA uses AUREL-approved existing human contact route; free checker remains open',()=>{
  const h=read('index.html');
  assert.match(h,/href="\/request\/">Request an audit/);
- assert.match(h,/href="\/app\/">Open the free comparison checker/);
+ assert.match(h,/href="\/app\/">Start for free/);
  assert.doesNotMatch(h,/<form\b|checkout\.stripe/i);
 });
 test('F5 separate paid scope is not hosted monitoring; free local app remains available',()=>{
  assert.match(read('pricing/index.html'),/checker helps you compare those observations/i);
- assert.match(read('index.html'),/Open the free comparison checker/);
+ assert.match(read('index.html'),/Start for free/);
  assert.match(read('app/index.html'),/no account/i);
 });
 test('F7 interim privacy note does not claim full terms',()=>{
