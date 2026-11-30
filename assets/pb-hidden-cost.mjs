@@ -1,4 +1,4 @@
-/* PriceBriefs — THE HIDDEN COST 28.0s Cinematic Engine
+/* PriceBriefs — THE HIDDEN COST 28.0s High-Conversion Engine v2
    Zero external libraries · Zero network calls · Zero storage · Full reduced-motion & pause memory */
 const root = document.getElementById('hidden-cost-experience');
 
@@ -20,6 +20,8 @@ if (root) {
   const playBtn  = document.getElementById('pb-hc-toggle');
   const replayBtn = document.getElementById('pb-hc-replay');
   const liveNote = document.getElementById('pb-hc-live-status');
+  const bleedMo  = document.getElementById('pb-hc-bleed-mo');
+  const bleedYr  = document.getElementById('pb-hc-bleed-yr');
   const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let elapsedMs = 0;
@@ -33,6 +35,21 @@ if (root) {
   const fmtSec = (ms) => {
     const s = Math.min(28, Math.floor(ms / 1000));
     return `00:${String(s).padStart(2, '0')} / 00:28`;
+  };
+
+  const updateLossCounter = (ms) => {
+    if (!bleedMo || !bleedYr) return;
+    if (reduceMQ.matches || userPaused || ms >= 14200 || ms < 12000) {
+      bleedMo.textContent = '-$1,200/mo';
+      bleedYr.textContent = '-$14,400/yr';
+      return;
+    }
+    const p = Math.max(0, Math.min(1, (ms - 12000) / 2200));
+    const eased = 1 - Math.pow(1 - p, 3);
+    const mo = Math.max(30, Math.round(1200 * eased));
+    const yr = Math.max(360, Math.round(14400 * eased));
+    bleedMo.textContent = `-$${mo.toLocaleString('en-US')}/mo`;
+    bleedYr.textContent = `-$${yr.toLocaleString('en-US')}/yr`;
   };
 
   const render = (ms) => {
@@ -49,7 +66,9 @@ if (root) {
         if (i === activeIdx) btn.setAttribute('aria-current', 'step');
         else btn.removeAttribute('aria-current');
       });
+      root.dataset.finale = String(activeIdx === 5);
     }
+    updateLossCounter(clamped);
     if (barEl) barEl.style.transform = `scaleX(${(clamped / DURATION_MS).toFixed(4)})`;
     if (clockEl) clockEl.textContent = fmtSec(clamped);
   };
@@ -63,9 +82,7 @@ if (root) {
       playBtn.textContent = finished ? 'Finished' : (isPlaying ? 'Pause' : 'Play');
       playBtn.disabled = finished;
     }
-    if (replayBtn) {
-      replayBtn.hidden = reduceMQ.matches;
-    }
+    if (replayBtn) replayBtn.hidden = reduceMQ.matches;
   };
 
   const stopLoop = () => {
@@ -110,7 +127,7 @@ if (root) {
     playBtn.addEventListener('click', () => {
       if (finished) return;
       userPaused = !userPaused;
-      if (userPaused) stopLoop();
+      if (userPaused) { stopLoop(); updateLossCounter(elapsedMs); }
       else maybeStart();
     });
   }
@@ -149,20 +166,11 @@ if (root) {
   document.addEventListener('visibilitychange', maybeStart);
   if (typeof reduceMQ.addEventListener === 'function') {
     reduceMQ.addEventListener('change', () => {
-      if (reduceMQ.matches) {
-        stopLoop();
-        render(8500);
-      } else {
-        maybeStart();
-      }
+      if (reduceMQ.matches) { stopLoop(); render(8500); }
+      else maybeStart();
     });
   }
 
-  if (reduceMQ.matches) {
-    render(8500);
-    syncButtons(false);
-  } else {
-    render(0);
-    syncButtons(false);
-  }
+  if (reduceMQ.matches) { render(8500); syncButtons(false); }
+  else { render(0); syncButtons(false); }
 }
