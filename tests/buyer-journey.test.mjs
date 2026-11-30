@@ -5,7 +5,7 @@ const r=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const h=r('index.html'),g=r('guides/price-match-checklist/index.html'),p=r('pricing/index.html');
 test('Current home has eight including bounded source observation, no autoplay media or calculator, and a truthful console',()=>{
  assert.equal((h.match(/<section\b/g)||[]).length,8);
- assert.doesNotMatch(h,/<fieldset\b|<video[^>]*autoplay/i); assert.equal((h.match(/<video\b/g)||[]).length,1); assert.match(h,/id="pb-v8-video" controls playsinline preload="none"/); assert.match(h,/pricebriefs-v8\.webm/); assert.match(h,/kind="captions"/);
+ assert.doesNotMatch(h,/<fieldset\b|<video[^>]*autoplay/i); assert.equal((h.match(/<video\b/g)||[]).length,0); assert.doesNotMatch(h,/id="pb-v8-video"|pricebriefs-v8\.webm/); assert.match(h,/id="hidden-cost-experience"/);
  assert.match(h,/id="evidence-console"/);
  assert.match(h,/does not visit your store or inspect live prices/);
  assert.match(g,/<video\b/);

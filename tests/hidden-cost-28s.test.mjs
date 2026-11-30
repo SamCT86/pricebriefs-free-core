@@ -15,7 +15,7 @@ test('THE HIDDEN COST v2: 28s high-conversion experience wired with 6 scenes, im
   assert.match(home, /id="pb-hc-bleed-mo"/);
   assert.match(home, /Expose your hidden mismatches/);
   assert.match(home, /See what a \$49 audit catches/);
-  assert.match(home, /id="pb-v8-video"/);
+  assert.doesNotMatch(home, /id="pb-v8-video"/);
 });
 
 test('THE HIDDEN COST v2: zero network/storage, 28000ms timeline, manual pause memory & reduced motion', () => {
