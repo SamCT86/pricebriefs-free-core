@@ -1,5 +1,5 @@
-/* PriceBriefs — THE HIDDEN COST 28.0s High-Conversion Engine v2
-   Zero external libraries · Zero network calls · Zero storage · Full reduced-motion & pause memory */
+/* PriceBriefs — THE HIDDEN COST 28.0s Cognitive Polish V3 Engine
+   Zero external libraries · Seamless Compare Continuity · Zero network/storage · Full reduced-motion */
 const root = document.getElementById('hidden-cost-experience');
 
 if (root) {
@@ -58,7 +58,10 @@ if (root) {
     const targetIdx = idx === -1 ? SCENES.length - 1 : idx;
 
     if (targetIdx !== activeIdx || !sceneEls[targetIdx]?.dataset.active) {
+      const prevIdx = activeIdx;
       activeIdx = targetIdx;
+      // Lock card position seamlessly when stepping within Scenes 0-2
+      root.dataset.compareLock = String(prevIdx <= 2 && activeIdx <= 2);
       sceneEls.forEach((el, i) => {
         el.dataset.active = String(i === activeIdx);
       });

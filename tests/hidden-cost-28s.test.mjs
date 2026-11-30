@@ -8,8 +8,8 @@ const read = p => fs.readFileSync(new URL(p, root), 'utf8');
 test('THE HIDDEN COST v2: 28s high-conversion experience wired with 6 scenes, impact stamp, loss counter & preserved video', () => {
   const home = read('index.html');
   assert.match(home, /id="hidden-cost-experience"/);
-  assert.match(home, /pb-hidden-cost\.css\?v=20261130-hc28b/);
-  assert.match(home, /pb-hidden-cost\.mjs\?v=20261130-hc28b/);
+  assert.match(home, /pb-hidden-cost\.css\?v=20261130-hc28v3/);
+  assert.match(home, /pb-hidden-cost\.mjs\?v=20261130-hc28v3/);
   assert.equal((home.match(/data-scene="\d"/g) || []).length, 6);
   assert.match(home, /STOP · HOLD/);
   assert.match(home, /id="pb-hc-bleed-mo"/);
